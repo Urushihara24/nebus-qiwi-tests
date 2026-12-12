@@ -58,17 +58,20 @@ QIWI_ACCOUNT=your_authorized_test_account
 
 Do not commit tokens, account identifiers, production credentials, or payment data.
 
-## Run
+## Review without executing live payments
+
+> [!CAUTION]
+> This suite includes a real payment-creation test. Do not execute it against a live environment without explicit authorization for the financial effect.
+
+Use the same non-executing checks as CI for a local review. Compilation checks syntax and pytest collection enumerates tests without running their bodies.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pytest -v -s test_qiwi_api.py
+python -m py_compile test_qiwi_api.py
+python -m pytest --collect-only -q test_qiwi_api.py
 ```
-
-> [!CAUTION]
-> The suite contains a real payment-creation request. Run live tests only against an account/environment where payment actions are explicitly authorized and the financial effect is understood.
 
 ## Implemented scenarios
 
